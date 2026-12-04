@@ -1,0 +1,24 @@
+[project]
+name = "tablature-vision"
+version = "0.1.0"
+description = "Transcripcion de melodias a tablatura en tiempo real con vision clasica (sin redes neuronales)"
+requires-python = ">=3.10"
+dependencies = [
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12",
+    "pyyaml>=6.0",
+    "librosa>=0.10",      # solo modo offline / evaluacion
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "py-spy>=0.3", "jupytext"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

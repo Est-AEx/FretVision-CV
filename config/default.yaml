@@ -1,0 +1,31 @@
+# Configuracion global del sistema (vista cenital, tiempo real)
+camera:
+  device_index: 0          # indice de video4linux (verificar con: ls /dev/video*)
+  width: 1920             # captura nativa 2K
+  height: 1080
+  fps: 30
+  proc_width: 1280        # resolucion de procesamiento (downscale por frame)
+  proc_height: 720
+  thread_buffer: 5        # colas acotadas: politica drop-old
+
+audio:
+  sample_rate: 44100
+  block_size: 512
+  channels: 1
+  onset_window_ms: 50
+  onset_delta: 0.07
+
+fusion:
+  validate_wait_ms: 300   # espera de audio posterior para medir fundamental
+  confidence_threshold: 0.6
+  hysteresis_cells: 1     # anti-rebote: ignorar cambios < 1 celda
+
+tracking:
+  decay_alpha: 0.4        # suavizado exponencial de centroides
+  min_blob_area_px: 60
+
+latency_budget_ms: 350    # presupuesto objetivo extremo a extremo
+
+paths:
+  calibrated: data/calibrated
+  output: data/output

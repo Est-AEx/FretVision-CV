@@ -1,6 +1,0 @@
-name: guitar_6
-strings: 6
-scale_mm: 647.7          # 25.5 "
-num_frets: 22
-tuning_hz: [82.41, 110.00, 146.83, 196.00, 246.94, 329.63]  # E2 A2 D3 G3 B3 E4
-fret_range: [0, 12]

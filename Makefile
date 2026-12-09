@@ -1,16 +1,12 @@
-.PHONY: install run test eval
 
+.PHONY: install test lint devices run
 install:
-	pip install -e ".[dev]"
-
-run:
-	python scripts/run_realtime.py --config config/default.yaml
-
-offline:
-	python scripts/run_offline.py --recording data/recordings/ultima_sesion
-
+	python -m pip install -e ".[dev,audio]"
 test:
-	pytest tests/ -v
-
-eval:
-	python scripts/evaluate.py --predictions data/output --gt data/annotations
+	pytest -q
+lint:
+	ruff check src tests
+devices:
+	fretvision devices
+run:
+	fretvision run --config config/default.yaml

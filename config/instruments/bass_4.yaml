@@ -1,6 +1,0 @@
-name: bass_4
-strings: 4
-scale_mm: 863.6          # 34 "
-num_frets: 20
-tuning_hz: [41.20, 55.00, 73.42, 98.00]   # E1 A1 D2 G2 (graves -> agudas)
-fret_range: [0, 12]       # ROI en vivo

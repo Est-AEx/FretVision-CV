@@ -1,31 +1,53 @@
-# Configuracion global del sistema (vista cenital, tiempo real)
-camera:
-  device_index: 0          # indice de video4linux (verificar con: ls /dev/video*)
-  width: 1920             # captura nativa 2K
-  height: 1080
-  fps: 30
-  proc_width: 1280        # resolucion de procesamiento (downscale por frame)
-  proc_height: 720
-  thread_buffer: 5        # colas acotadas: politica drop-old
 
+project:
+  name: FretVision-CV
+  data_dir: data
+  log_level: INFO
+cameras:
+  front:
+    enabled: true
+    index: 0
+    label: "Frontal del diapason"
+    width: 1280
+    height: 720
+    fps: 30
+    backend: auto
+    queue_size: 2
+  headstock:
+    enabled: true
+    index: 1
+    label: "Vista desde clavijero y cejuela"
+    width: 1280
+    height: 720
+    fps: 30
+    backend: auto
+    queue_size: 2
+calibration:
+  board_columns: 9
+  board_rows: 6
+  square_size_m: 0.025
 audio:
+  enabled: false
   sample_rate: 44100
-  block_size: 512
   channels: 1
-  onset_window_ms: 50
-  onset_delta: 0.07
-
-fusion:
-  validate_wait_ms: 300   # espera de audio posterior para medir fundamental
-  confidence_threshold: 0.6
-  hysteresis_cells: 1     # anti-rebote: ignorar cambios < 1 celda
-
-tracking:
-  decay_alpha: 0.4        # suavizado exponencial de centroides
-  min_blob_area_px: 60
-
-latency_budget_ms: 350    # presupuesto objetivo extremo a extremo
-
-paths:
-  calibrated: data/calibrated
-  output: data/output
+  blocksize: 2048
+  device: null
+  min_frequency_hz: 65
+  max_frequency_hz: 1400
+instrument:
+  strings:
+    - {name: E2, midi: 40}
+    - {name: A2, midi: 45}
+    - {name: D3, midi: 50}
+    - {name: G3, midi: 55}
+    - {name: B3, midi: 59}
+    - {name: E4, midi: 64}
+  max_fret: 24
+vision:
+  canny_low: 60
+  canny_high: 160
+  hough_threshold: 70
+  min_line_length_ratio: 0.08
+runtime:
+  show_windows: true
+  max_pair_skew_ms_warning: 50

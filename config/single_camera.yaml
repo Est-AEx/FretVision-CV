@@ -1,0 +1,24 @@
+camera:
+  index: 0
+  backend: auto  # auto | dshow | msmf | v4l2
+  width: 1280
+  height: 720
+  fps: 30
+display:
+  window_name: "FretVision-CV | Camara frontal"
+  show_edges: true
+roi:
+  enabled: false
+  x: 0.10
+  y: 0.10
+  width: 0.80
+  height: 0.80
+vision:
+  canny_low: 50
+  canny_high: 150
+  min_line_length: 45
+  max_line_gap: 12
+  hsv_lower: [0, 25, 50]
+  hsv_upper: [25, 255, 255]
+  min_candidate_area: 180
+  max_candidate_area: 30000

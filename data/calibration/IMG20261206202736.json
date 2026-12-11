@@ -1,0 +1,125 @@
+{
+  "status": "parcial",
+  "scale": 0.6372549019607843,
+  "angle_deg": -1.625,
+  "rot_matrix": [
+    [
+      0.9995978367717061,
+      -0.028357798245378422,
+      28.285096679007538
+    ],
+    [
+      0.028357798245378422,
+      0.9995978367717061,
+      -36.471419918492224
+    ]
+  ],
+  "image_size_work": [
+    2600,
+    1958
+  ],
+  "band": [
+    29,
+    900
+  ],
+  "string_spacing": 53.0,
+  "strings": [
+    {
+      "index": 0,
+      "m": 0.0,
+      "b": 726.0
+    },
+    {
+      "index": 1,
+      "m": 0.0,
+      "b": 779.0
+    },
+    {
+      "index": 2,
+      "m": 0.0,
+      "b": 839.0
+    },
+    {
+      "index": 3,
+      "m": 0.0,
+      "b": 885.0
+    }
+  ],
+  "lattice": {
+    "x0": 5045.158019845707,
+    "s": -4176.140302788835,
+    "c": -0.4072184740389275,
+    "rho": 0.9438743126816935,
+    "bridge_right": true,
+    "residual_px": 3.5246745427098536e-09,
+    "spacing_ratio": 0.0
+  },
+  "wires": [
+    {
+      "k": -3,
+      "x": 152.91298953825654,
+      "observed": false,
+      "n": null
+    },
+    {
+      "k": -2,
+      "x": 658.6676090089823,
+      "observed": false,
+      "n": null
+    },
+    {
+      "k": -1,
+      "x": 1091.6768501861948,
+      "observed": false,
+      "n": null
+    },
+    {
+      "k": 0,
+      "x": 1465.9999999965248,
+      "observed": true,
+      "n": null
+    },
+    {
+      "k": 1,
+      "x": 1792.3006001556855,
+      "observed": false,
+      "n": null
+    },
+    {
+      "k": 2,
+      "x": 2078.8136457265564,
+      "observed": false,
+      "n": null
+    },
+    {
+      "k": 3,
+      "x": 2331.999999996359,
+      "observed": true,
+      "n": null
+    },
+    {
+      "k": 4,
+      "x": 2556.9999999965453,
+      "observed": true,
+      "n": null
+    }
+  ],
+  "markers": [
+    {
+      "kind": "single",
+      "x": 2509.112449799197,
+      "y": 804.5317269076305,
+      "r": 8.127072128579675,
+      "y2": null,
+      "fret_space": null
+    }
+  ],
+  "n0": null,
+  "anchor_source": null,
+  "anchor_consistency": null,
+  "warnings": [
+    "Una de las cuerdas se infirió por el espaciado de las otras tres.",
+    "Solo 3 trastes respaldan el modelo; calibración débil.",
+    "No se detectó el marcador doble del traste 12: sin numeración absoluta."
+  ]
+}

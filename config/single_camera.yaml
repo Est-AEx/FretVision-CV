@@ -1,18 +1,36 @@
+
 camera:
-  index: 0
-  backend: auto  # auto | dshow | msmf | v4l2
-  width: 1280
-  height: 720
-  fps: 30
+  active: external
+  backend: v4l2
+
+  devices:
+    external:
+      name: "Webcam externa AC-933056"
+      device: "/dev/v4l/by-id/usb-Web_Cam_AC-933056_Web_Cam_AC-933056_SN0001-video-index0"
+      width: 1920
+      height: 1080
+      fps: 30
+      fourcc: "MJPG"
+
+    hp:
+      name: "Camara integrada HP Wide Vision HD"
+      device: "/dev/v4l/by-id/usb-DPGJR0B5AKQC1B_HP_Wide_Vision_HD_Camera_0001-video-index0"
+      width: 1280
+      height: 720
+      fps: 30
+      fourcc: "MJPG"
+
 display:
-  window_name: "FretVision-CV | Camara frontal"
+  window_name: "FretVision-CV | Camara seleccionada"
   show_edges: true
+
 roi:
   enabled: false
   x: 0.10
   y: 0.10
   width: 0.80
   height: 0.80
+
 vision:
   canny_low: 50
   canny_high: 150
@@ -22,3 +40,4 @@ vision:
   hsv_upper: [25, 255, 255]
   min_candidate_area: 180
   max_candidate_area: 30000
+

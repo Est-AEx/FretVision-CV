@@ -27,7 +27,11 @@ def detect(frame, cfg):
     edges = cv2.Canny(gray,cfg["canny_low"],cfg["canny_high"])
     seg = cv2.HoughLinesP(edges,1,np.pi/180,35,
         minLineLength=cfg["min_line_length"],maxLineGap=cfg["max_line_gap"])
-    lines = [] if seg is None else seg[:,0,:].tolist()
+    if seg is None:
+       lines = []
+    else:
+       seg = seg.reshape(-1, 4)
+       lines = seg.tolist()
     hsv = cv2.cvtColor(frame,cv2.COLOR_BGR2HSV)
     mask = cv2.inRange(hsv,np.array(cfg["hsv_lower"],np.uint8),
                       np.array(cfg["hsv_upper"],np.uint8))

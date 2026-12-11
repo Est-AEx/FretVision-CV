@@ -1,0 +1,152 @@
+# ============================================================================
+# FretVision-CV - configuración global
+# (NO sustituye a config/single_camera.yaml: la cámara activa se sigue eligiendo allí)
+# Todo lo de aquí vale igual para cámara en vivo y para vídeos grabados.
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# PREPROCESADO DE IMAGEN  (se aplica a cada fotograma antes de calibrar / seguir dedos / dibujar)
+# profile: auto -> usa el perfil de la cámara activa (external | hp) o "video" para archivos.
+# Cada perfil solo necesita escribir lo que cambia respecto a "default".
+# Ajusta interactivamente con:  python scripts/tune_preprocess.py --video toma.mp4
+# ----------------------------------------------------------------------------
+preprocess:
+  profile: auto
+  profiles:
+    default:
+      deinterlace: false          # true para MTS entrelazados (1080i) con "peine" en los bordes
+      white_balance: false        # gris-mundo; útil si la imagen sale con dominante de color
+      auto_exposure:
+        enabled: false            # sube/baja la ganancia hasta alcanzar el brillo objetivo
+        target: 110               # luminancia media deseada (0-255)
+        max_gain: 6.0             # tope de ganancia (más = más ruido)
+        smoothing: 0.9            # 0-1, más alto = cambia más despacio (sin parpadeo)
+      gain: 1.0                   # multiplicador manual de brillo
+      offset: 0                   # suma fija (-100..100)
+      gamma: 1.0                  # >1 aclara las sombras sin quemar las luces
+      clahe:
+        enabled: false            # contraste local; ayuda a ver trastes y marcadores
+        clip_limit: 2.0
+        tile_grid: 8
+      saturation: 1.0             # >1 intensifica el color (ayuda a las marcas verdes)
+      denoise: 0                  # filtro bilateral, 0 = off (típico 5-9 si se amplifica mucho)
+      sharpen: 0.0                # 0 = off (típico 0.3-0.8)
+    external:                     # webcam externa AC-933056: sale muy oscura
+      auto_exposure:
+        enabled: true
+        target: 115
+        max_gain: 6.0
+      gamma: 1.3
+      clahe:
+        enabled: true
+        clip_limit: 2.0
+      denoise: 5
+    hp:                           # cámara integrada HP: casi no necesita ajustes
+      clahe:
+        enabled: true
+        clip_limit: 1.5
+    video:                        # archivos grabados (mp4 / MTS / mov ...)
+      clahe:
+        enabled: false
+
+# Controles de hardware de la cámara en vivo (opcional; no todas las webcams los respetan).
+# Para la AC-933056 prueba exposure/gain/brightness si el preprocesado no basta.
+camera_controls:
+  external: {}                    # ej: {brightness: 128, gain: 80, auto_exposure: 3, exposure: 300}
+  hp: {}
+
+# ----------------------------------------------------------------------------
+# VÍDEO GRABADO
+# ----------------------------------------------------------------------------
+video:
+  fps_override: null              # fuerza los fps si el archivo los declara mal (MTS: a veces 50 en vez de 25)
+
+calibration:
+  json: null                      # null = se calibra con el propio vídeo y se guarda junto a la salida
+  n_frames: 15                    # fotogramas repartidos por el vídeo para elegir la mejor calibración
+  flip_strings: false             # true si en la tablatura las cuerdas salen invertidas
+  params: {}                      # ej: {deskew_range_deg: 20}  si el mástil está inclinado
+
+# ----------------------------------------------------------------------------
+# DEDOS (marcas verdes)
+# ----------------------------------------------------------------------------
+tracker:
+  hsv_lower: [35, 80, 60]         # ajustar con scripts/tune_hsv.py (sobre la imagen ya preprocesada)
+  hsv_upper: [85, 255, 255]
+  min_area: 40
+  max_area: 6000
+  open_kernel: 3
+  close_kernel: 5
+  use_roi: true                   # ignora verde fuera del diapasón
+  roi_margin: 0.6
+
+contacts:
+  min_hits: 2                     # fotogramas seguidos para considerar un contacto real
+  max_misses: 3                   # fotogramas sin verse antes de soltarlo
+
+# ----------------------------------------------------------------------------
+# AUDIO
+# ----------------------------------------------------------------------------
+audio:
+  sample_rate: 44100
+  block_size: 512
+  threshold: auto                 # auto = a partir del propio audio; o un número (ej. 0.025)
+  min_delta: auto
+  cooldown: 0.12                  # s mínimos entre notas
+  lowpass_hz: 1500                # aísla el bajo de agudos/ruido (0 = sin filtro)
+  fmin: 35                        # Hz  (Mi1 = 41.2)
+  fmax: 520
+  pitch_skip: 0.04                # s de ataque que se ignoran antes de medir la altura
+  pitch_window: 0.16              # s de nota usados para medir la altura
+  pitch_min_confidence: 0.6
+  release_ratio: 0.15             # el sonido "termina" cuando baja a este % del pico
+  max_note_seconds: 3.0
+  # solo para micrófono en vivo:
+  device: null
+  latency_offset: 0.0
+
+# ----------------------------------------------------------------------------
+# NOTAS (cruce visión + frecuencia)
+# ----------------------------------------------------------------------------
+notes:
+  tuning: [G2, D2, A1, E1]        # cuerdas 1..4 (la 1 = la más aguda). Bajo de 4 cuerdas estándar
+  a4_hz: 440
+  tuning_offset_cents: 0          # si el bajo está algo desafinado respecto al vídeo (ej. -30)
+  cents_tolerance: 70             # error máximo aceptado entre frecuencia medida y teórica
+  open_penalty: 25                # prefiere candidatos con dedo sobre cuerdas al aire cuando empatan
+  octave_tolerant: true           # tolera errores de octava del detector
+  include_open_strings: true      # permite notas al aire (traste 0)
+
+fusion:
+  window_before: 0.30             # s antes del ataque en los que se busca el dedo
+  window_after: 0.06
+  min_ratio: 0.5
+
+duration:                         # duración = tiempo hasta la siguiente nota
+  legato: 0.95                    # fracción del intervalo que dura la nota
+  max_duration: 2.0
+  min_duration: 0.06
+  last_duration: 0.5
+
+midi:
+  tempo_bpm: 120                  # solo escala el reloj; los tiempos MIDI coinciden con los del vídeo
+  program: 34                     # 33 = bajo con dedos, 34 = con púa, 35 = fretless
+
+tablature:
+  max_columns: 24
+  output: data/output/tab.txt     # usado por el modo en vivo
+
+# ----------------------------------------------------------------------------
+# SALIDA DE VÍDEO
+# ----------------------------------------------------------------------------
+output:
+  draw_on: enhanced               # enhanced = sobre la imagen ya aclarada | original = sobre el fotograma sin tocar
+  draw_strings: true
+  draw_wires: true
+  draw_markers: true
+  draw_fret_numbers: true
+  dot_radius_frac: 0.14           # radio del punto rojo (fracción de la separación entre cuerdas)
+  ring_radius_frac: 0.30          # radio de la circunferencia
+  ring_min_seconds: 0.15          # tiempo mínimo que se ve la circunferencia
+  legend_scale: 1.0
+  crf: 20                         # calidad H.264 (menor = mejor)
